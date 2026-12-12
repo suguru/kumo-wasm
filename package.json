@@ -1,0 +1,47 @@
+{
+  "name": "@suguru/kumo-wasm",
+  "version": "0.33.1",
+  "description": "Kumo AWS emulator running in WebAssembly for Node.js and Bun",
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    }
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "worker.js",
+    "dist/kumo.wasm",
+    "dist/wasm_exec.js",
+    "dist/NOTICES.txt"
+  ],
+  "scripts": {
+    "build": "sh build.sh",
+    "prepack": "node check-version.js && sh build.sh",
+    "test": "node smoke.js && bun smoke.js",
+    "release:check": "sh release-check.sh"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^5"
+  },
+  "license": "MIT",
+  "keywords": [
+    "aws",
+    "kumo",
+    "emulator",
+    "wasm",
+    "webassembly",
+    "s3",
+    "dynamodb",
+    "bun"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}
