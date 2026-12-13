@@ -2,7 +2,18 @@
 
 Run [Kumo](https://github.com/sivchari/kumo) v0.33.1 in Node.js or Bun for local AWS integration tests. The package includes the Go WebAssembly binary, its matching runtime, and TypeScript declarations. It has no runtime npm dependencies and requires no Go installation to run.
 
-## Install
+## Start from the command line
+
+Run either command to start the emulator at `http://127.0.0.1:4566`.
+
+```sh
+bunx @suguru/kumo-wasm
+npx @suguru/kumo-wasm
+```
+
+Use `--port 9000` to select a port or `--port 0` to let the OS choose one. The CLI prints the endpoint when ready. Check it with `curl http://127.0.0.1:4566/health`. Press Ctrl+C to stop and discard the in-memory state.
+
+## Install as a library
 
 The AWS SDK is optional. The example below uses the S3 client.
 

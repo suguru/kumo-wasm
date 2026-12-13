@@ -6,6 +6,7 @@ const upstream = execFileSync("go", [
   "list", "-m", "-f", "{{.Version}}", "github.com/sivchari/kumo",
 ], { encoding: "utf8" }).trim();
 
-if (`v${version}` !== upstream) {
+const baseVersion = version.replace(/-cli\.[1-9]\d*$/, "");
+if (`v${baseVersion}` !== upstream) {
   throw new Error(`Package version ${version} must match Kumo ${upstream} in go.mod`);
 }

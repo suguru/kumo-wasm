@@ -1,6 +1,6 @@
 {
   "name": "@suguru/kumo-wasm",
-  "version": "0.33.1",
+  "version": "0.33.1-cli.1",
   "description": "Kumo AWS emulator running in WebAssembly for Node.js and Bun",
   "type": "module",
   "main": "./index.js",
@@ -12,6 +12,7 @@
     }
   },
   "files": [
+    "cli.js",
     "index.js",
     "index.d.ts",
     "worker.js",
@@ -43,5 +44,12 @@
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org/"
+  },
+  "bin": {
+    "kumo-wasm": "cli.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/suguru/kumo-wasm.git"
   }
 }
